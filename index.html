@@ -1,27 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Math Learning Academy</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore eight mathematics courses, from elementary algebra to calculus and linear algebra.">
+<title>Math Learning Academy</title>
+<style>
+:root{color-scheme:light;--ink:#172b3a;--sub:#52677a;--line:#dbe3e9;--blue:#174d85;--accent:#e9f3fb;--paper:#f4f7fa;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.55}
+a{color:inherit}header{background:#123c61;color:white;border-bottom:4px solid #63b5d8}
+.shell{width:min(1100px,calc(100% - 40px));margin:0 auto}
+header .shell{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.brand{display:flex;gap:12px;align-items:center;font-size:1.15rem;font-weight:700;text-decoration:none}
+.logo{display:grid;place-items:center;height:42px;width:42px;background:#e9f3fb;color:#174d85;border-radius:11px;font:700 27px Georgia,serif}
+header nav a{font-size:.94rem;color:#e6f0f8;text-decoration:none}
+.hero{padding:52px 0 34px;display:grid;grid-template-columns:1fr minmax(220px,360px);gap:30px;align-items:end}
+h1{font-size:clamp(2.1rem,4.5vw,3.4rem);line-height:1.12;letter-spacing:-.04em;margin:0 0 14px}
+.hero p{font-size:1.05rem;color:var(--sub);margin:0;max-width:60ch}
+.search label{display:block;font-size:.94rem;font-weight:700;margin-bottom:8px}
+.search input{width:100%;padding:13px 15px;font:inherit;border:1px solid #a9bbc9;border-radius:10px;background:white;color:var(--ink)}
+.search input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2594cf;outline-offset:3px}
+.course-group{margin:0 0 40px;padding:24px;background:#eaf1f7;border:1px solid #d5e0e8;border-radius:18px}.course-group>h2{font-size:1.65rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 21px;color:#123c61}.section{margin:0 0 25px}.section:last-child{margin-bottom:0}.section>h3{font-size:1.11rem;margin:0 0 13px;letter-spacing:-.012em;color:#304e67}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.course{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 10px #16345106}
+.course:hover{border-color:#a5bfd5}.course summary{cursor:pointer;display:flex;align-items:flex-start;gap:15px;padding:19px;list-style:none}
+.course summary::-webkit-details-marker{display:none}.course summary::marker{content:""}
+.symbol{flex:0 0 48px;height:48px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:var(--blue);font-family:Georgia,serif;font-weight:700;font-size:1.6rem}
+.course-info{flex:1;min-width:0}.course h4{font-size:1.14rem;line-height:1.3;margin:0 0 5px}.course p{color:var(--sub);font-size:.92rem;line-height:1.45;margin:0}
+.toggle{align-self:center;color:#52677a;font-size:1.4rem;line-height:1;transition:transform .15s}
+.course[open] .toggle{transform:rotate(45deg)}.course[open] summary{border-bottom:1px solid var(--line)}
+.topics{margin:0;padding:17px 24px 20px 82px;font-size:.95rem;color:#394d60}.topics li{margin:5px 0}
+.course-group[hidden],.section[hidden],.course[hidden]{display:none}.empty{padding:22px;background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:30px}.empty[hidden]{display:none}
+footer{border-top:1px solid var(--line);padding:24px 0;margin-top:30px;color:var(--sub);font-size:.9rem}
+@media(max-width:680px){.shell{width:calc(100% - 28px)}.hero{grid-template-columns:1fr;padding:36px 0 27px;gap:18px}.grid{grid-template-columns:1fr}.brand{font-size:1rem}.course summary{padding:16px}.topics{padding-left:74px}.symbol{flex-basis:44px;height:44px}.course-group{padding:14px;margin-bottom:24px}.course-group>h2{font-size:1.45rem;margin-bottom:16px}.section{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-
 <body>
-    <h1>Math Learning Academy</h1>
+<header><div class="shell"><a class="brand" href="./"><span class="logo" aria-hidden="true">π</span> Math Learning Academy</a><nav aria-label="Main navigation"><a href="#courses">Courses</a></nav></div></header>
+<main class="shell" id="courses">
+<div class="hero">
+<div><h1>Mathematics Courses</h1><p>Choose a course to explore its topics, from foundational algebra and SAT Math to advanced mathematics.</p></div>
+<div class="search"><label for="search">Find a course or topic</label><input id="search" type="search" placeholder="e.g. quadratic equations" autocomplete="off"></div>
+</div>
 
-    <p>Welcome to our mathematics learning website!</p>
+<section class="course-group" aria-labelledby="k12-heading">
+<h2 id="k12-heading">K-12 Math</h2>
+<section class="section" aria-labelledby="algebra-heading">
+<h3 id="algebra-heading">Algebra, SAT &amp; Trigonometry</h3>
+<div class="grid">
+<details class="course"><summary><span class="symbol" aria-hidden="true">x</span><div class="course-info"><h4>Elementary Algebra</h4><p>Build essential skills in expressions, equations, and functions.</p></div><span class="toggle" aria-hidden="true">+</span></summary><ul class="topics"><li>Real numbers and fractions</li><li>Linear equations and inequalities</li><li>Polynomials and factoring</li><li>Quadratic equations</li><li>Radicals and rational expressions</li></ul></details>
+<details class="course"><summary><span class="symbol" aria-hidden="true" style="font:700 15px system-ui">SAT</span><div class="course-info"><h4>SAT Math</h4><p>Prepare with targeted skills and practice.</p></div><span class="toggle" aria-hidden="true">+</span></summary><ul class="topics"><li>Algebra</li><li>Advanced Math</li><li>Problem-Solving and Data Analysis</li><li>Geometry and Trigonometry</li></ul></details>
+<details class="course"><summary><span class="symbol" aria-hidden="true">f(x)</span><div class="course-info"><h4>College Algebra</h4><p>Study functions, equations, and algebraic models in depth.</p></div><span class="toggle" aria-hidden="true">+</span></summary><ul class="topics"><li>Functions and transformations</li><li>Polynomial and rational functions</li><li>Exponential and logarithmic functions</li><li>Systems of equations</li><li>Sequences and series</li></ul></details>
+<details class="course"><summary><span class="symbol" aria-hidden="true">sin</span><div class="course-info"><h4>Trigonometry</h4><p>Explore angles, triangles, identities, and periodic functions.</p></div><span class="toggle" aria-hidden="true">+</span></summary><ul class="topics"><li>Angles and the unit circle</li><li>Trigonometric functions and graphs</li><li>Trigonometric identities</li><li>Trigonometric equations</li><li>Law of Sines and Law of Cosines</li></ul></details>
+</div>
+</section>
 
-    <h2>Mathematics Courses</h2>
+<section class="section" aria-labelledby="geometry-heading">
+<h3 id="geometry-heading">Geometry</h3>
+<div class="grid">
+<details class="course"><summary><span class="symbol" aria-hidden="true">△</span><div class="course-info"><h4>Plane Geometry</h4><p>Understand two-dimensional figures and geometric reasoning.</p></div><span class="toggle" aria-hidden="true">+</span></summary><ul class="topics"><li>Lines and angles</li><li>Triangles and congruence</li><li>Similarity and proportionality</li><li>Polygons and circles</li><li>Area and geometric proofs</li></ul></details>
+<details class="course"><summary><span class="symbol" aria-hidden="true">xy</span><div class="course-info"><h4>Analytic Geometry</h4><p>Connect geometry and algebra using coordinate systems.</p></div><span class="toggle" aria-hidden="true">+</span></summary><ul class="topics"><li>Coordinate plane and distance</li><li>Equations of lines</li><li>Circles and parabolas</li><li>Ellipses and hyperbolas</li><li>Transformations in the coordinate plane</li></ul></details>
+</div>
+</section>
 
-    <ul>
-        <li>Pre-Algebra</li>
-        <li>Algebra 1</li>
-        <li>Algebra 2</li>
-        <li>Geometry</li>
-        <li>Precalculus</li>
-        <li>Calculus</li>
-        <li>SAT Math</li>
-    </ul>
+</section>
+
+<section class="course-group" aria-labelledby="university-heading">
+<h2 id="university-heading">University Math</h2>
+<section class="section" aria-labelledby="advanced-heading">
+<h3 id="advanced-heading">Advanced Mathematics</h3>
+<div class="grid">
+<details class="course"><summary><span class="symbol" aria-hidden="true">∫</span><div class="course-info"><h4>Calculus</h4><p>Study change, accumulation, and mathematical applications.</p></div><span class="toggle" aria-hidden="true">+</span></summary><ul class="topics"><li>Limits and continuity</li><li>Derivatives and applications</li><li>Integrals and applications</li><li>Sequences and series</li><li>Multivariable calculus</li></ul></details>
+<details class="course"><summary><span class="symbol" aria-hidden="true">[A]</span><div class="course-info"><h4>Linear Algebra</h4><p>Learn vectors, matrices, linear systems, and transformations.</p></div><span class="toggle" aria-hidden="true">+</span></summary><ul class="topics"><li>Matrices and systems of equations</li><li>Determinants</li><li>Vector spaces and subspaces</li><li>Linear transformations</li><li>Eigenvalues and eigenvectors</li></ul></details>
+</div>
+</section>
+</section>
+<p class="empty" id="no-results" role="status" hidden>No matching courses or topics. Try a different search.</p>
+</main>
+<footer><div class="shell">Math Learning Academy</div></footer>
+<script>
+const search = document.getElementById('search');
+const sections = [...document.querySelectorAll('.section')];
+const groups = [...document.querySelectorAll('.course-group')];
+const empty = document.getElementById('no-results');
+search.addEventListener('input', () => {
+ const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ let total = 0;
+ sections.forEach(section => {
+  let visible = 0;
+  section.querySelectorAll('.course').forEach(course => {
+   const match = words.every(word => course.textContent.toLowerCase().includes(word));
+   course.hidden = !match;
+   if (match) { visible++; if (words.length) course.open = true; }
+  });
+  section.hidden = visible === 0;
+  total += visible;
+ });
+ groups.forEach(group => { group.hidden = [...group.querySelectorAll('.section')].every(section => section.hidden); });
+ empty.hidden = total > 0;
+});
+</script>
 </body>
 </html>
